@@ -1,0 +1,94 @@
+\chapter{System Design}
+
+\section{System Architecture}
+The Secure Private Cloud Storage System employs a decoupled client-server architecture designed for high security and modularity. The architecture is built around the "Zero-Knowledge" principle, where the server provides the infrastructure for storage and metadata management, but remains blind to the actual content of the data and the encryption keys.
+
+The system consists of three main layers:
+\begin{enumerate}
+    \item \textbf{Presentation Layer (Frontend):} Built with ReactJS, this layer handles all user interactions, file selection, and cryptographic operations. Using the Web Crypto API and third-party libraries, it encrypts data locally before it leaves the browser.
+    \item \textbf{Application Layer (Backend API):} Developed with Node.js and Express, this layer acts as the coordinator. It manages user sessions, processes file metadata, and handles the physical storage of encrypted blobs on the server's disk.
+    \item \textbf{Data Layer (Database & Filesystem):} Consists of a local SQLite database for structured metadata (user profiles, file links, group memberships) and a protected directory on the filesystem for the encrypted binary files.
+\end{enumerate}
+
+\section{Module Description}
+The system is divided into several interconnected modules:
+
+\subsection{Authentication & Key Management Module}
+This module handles user login and registration. During registration:
+\begin{itemize}
+    \item An RSA key pair is generated in the browser.
+    \item The user provides a secondary "Vault Password."
+    \item The RSA Private Key is encrypted using AES-256 with the Vault Password.
+    \item The Public Key and the Encrypted Private Key are sent to the server.
+\end{itemize}
+
+\subsection{Encryption Module (Frontend)}
+This module implements the Hybrid Cryptography system:
+\begin{itemize}
+    \item It generates a random 256-bit AES key for every file upload.
+    \item It encrypts the file content with the AES key.
+    \item It encrypts the AES key itself with the recipient's RSA public key.
+\end{itemize}
+
+\subsection{Storage & Retrieval Module (Backend)}
+This module handles receiving the encrypted file "blob" and the metadata. It generates a unique filename (UUID) for the disk storage and records the entry in the SQLite database. For retrieval, it serves the encrypted blob back to the frontend.
+
+\subsection{Decryption Module (Frontend)}
+When downloading:
+\begin{itemize}
+    \item The user provides their password to decrypt their RSA Private Key.
+    \item The system retrieves the encrypted AES key from the metadata.
+    \item The RSA Private Key decrypts the AES key.
+    \item The AES key decrypts the file blob.
+\end{itemize}
+
+\section{Data Flow Diagram (DFD)}
+The data flow within the system follows a strictly secure path.
+
+\subsection{Level 0 DFD (Context Diagram)}
+At the highest level, the user interacts with the System. The user provides a file and a destination, and the system provides a secure storage confirmation. Externally, the system interacts only with the local filesystem and the internal database.
+
+\subsection{Level 1 DFD (Process Level)}
+\begin{enumerate}
+    \item User $\rightarrow$ [Frontend Encryption] $\rightarrow$ Encrypted Blob + Meta.
+    \item [Frontend Encryption] $\rightarrow$ [API Controller] $\rightarrow$ Storage Command.
+    \item [API Controller] $\rightarrow$ SQLite DB $\rightarrow$ Metadata Store.
+    \item [API Controller] $\rightarrow$ Server Filesystem $\rightarrow$ Encrypted File Store.
+\end{enumerate}
+
+\section{Database Design}
+The system uses SQLite to maintain a lightweight, zero-configuration data store. The primary entities are:
+
+\subsection{Users Table}
+\begin{itemize}
+    \item \texttt{id}: Primary Key (Unique Integer).
+    \item \texttt{email}: User's unique identifier (String).
+    \item \texttt{publicKey}: Base64 encoded RSA public key.
+    \item \texttt{encryptedPrivateKey}: AES-encrypted RSA private key.
+    \item \texttt{createdAt}: Timestamp.
+\end{itemize}
+
+\subsection{Files Table}
+\begin{itemize}
+    \item \texttt{id}: Primary Key.
+    \item \texttt{fileName}: Original name for display.
+    \item \texttt{storagePath}: UUID-based path on disk.
+    \item \texttt{fileSize}: Size in bytes.
+    \item \texttt{ownerId}: Foreign key to Users table.
+    \item \texttt{encryptedKey}: The AES key for this file, encrypted with the owner's public key.
+\end{itemize}
+
+\section{Encryption/Decryption Workflow}
+The following flowchart-like logic describes the core security operation:
+
+\begin{enumerate}
+    \item \textbf{Input:} User selects \textit{File.pdf}.
+    \item \textbf{Symmetric Encryption:} 
+        $$Key_{AES} = Random(256 bit)$$
+        $$Ciphertext = AES(File.pdf, Key_{AES})$$
+    \item \textbf{Asymmetric Wrapping:}
+        $$WrappedKey = RSA\_Encrypt(Key_{AES}, Key_{Public})$$
+    \item \textbf{Output to Cloud:} Send $\{Ciphertext, WrappedKey, Metadata\}$.
+\end{enumerate}
+
+This design ensures that even if the developer or server admin gains access to the storage, they only see $\{Ciphertext\}$ and $\{WrappedKey\}$, neither of which can be decrypted without the user's secret password.

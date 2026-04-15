@@ -1,0 +1,103 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+% --- Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{graphicx}
+\usepackage{setspace}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{biblatex}
+\addbibresource{references.bib}
+
+% --- Settings ---
+\onehalfspacing
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    pdftitle={Secure Cloud Storage System Report},
+}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstset{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+
+% --- Document Start ---
+\begin{document}
+
+% --- Title Page ---
+\begin{titlepage}
+    \centering
+    \vspace*{1cm}
+    
+    {\Huge \textbf{SECURE CLOUD STORAGE SYSTEM USING HYBRID CRYPTOGRAPHY}}\\[0.5cm]
+    {\Large \textit{A Final Year Project Report}}\\[2cm]
+    
+    {\Large Submitted in partial fulfillment of the requirements for the degree of}\\[0.5cm]
+    {\Large \textbf{Bachelor of Technology}}\\[0.2cm]
+    {\Large in}\\[0.2cm]
+    {\Large \textbf{Cloud Technology and Information Systems}}\\[2cm]
+    
+    {\Large \textbf{Submitted By:}}\\[0.5cm]
+    {\large Student Name (Roll No: XXXXXXX)}\\[3cm]
+    
+    {\Large \textbf{Under the Supervision of:}}\\[0.5cm]
+    {\large Supervisor Name}\\[2cm]
+    
+    \vfill
+    {\large Department of Computer Science}\\[0.2cm]
+    {\large Your Institution Name}\\[0.2cm]
+    {\large April 2026}
+\end{titlepage}
+
+\pagenumbering{roman}
+
+% --- Tables ---
+\tableofcontents
+\listoffigures
+\listoftables
+
+\newpage
+\pagenumbering{arabic}
+
+% --- Chapters ---
+\include{chapters/introduction}
+\include{chapters/literature_survey}
+\include{chapters/analysis}
+\include{chapters/design}
+\include{chapters/implementation}
+\include{chapters/testing}
+\include{chapters/conclusion}
+
+% --- References ---
+\printbibliography
+
+\end{document}

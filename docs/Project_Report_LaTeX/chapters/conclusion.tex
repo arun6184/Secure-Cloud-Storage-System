@@ -1,0 +1,27 @@
+\chapter{Conclusion and Future Scope}
+
+\section{Summary of the Project}
+The Secure Private Cloud Storage System has been successfully designed and implemented as a robust, self-hosted alternative to traditional cloud storage solutions. By integrating hybrid cryptography (AES-256 and RSA-2048) with a modern web stack (React and Node.js), the system provides a "Zero-Knowledge" environment where user data privacy is guaranteed through client-side encryption. The system fulfills all proposed functional requirements, including secure file upload, retrieval, and password-protected key management.
+
+\section{Challenges Overcome}
+The development process provided significant insights into the practical application of cryptographic principles in web development. The primary technical hurdle was managing large binary data within the browser's memory constraints, which was addressed through efficient Data URL handling and backend stream optimizations. Additionally, the transition from a Firebase-based cloud architecture to a fully local, self-hosted system required substantial refactoring of the API and database layers to maintain performance and reliability.
+
+\section{Limitations}
+While the system provides high security, it has certain limitations:
+\begin{itemize}
+    \item \textbf{Searchability:} Due to client-side encryption, the server cannot index the contents of the files, making full-text search impossible without first downloading and decrypting the files.
+    \item \textbf{Password Recovery:} In a zero-knowledge architecture, if a user forgets their Vault Password, their encrypted private key becomes unusable, and all their stored files are effectively lost. There is no "Reset Password" feature that can recover data.
+    \item \textbf{File Size Limits:} Processing very large files (e.g., several gigabytes) remains a challenge for browser-based encryption logic.
+\end{itemize}
+
+\section{Future Enhancements}
+The project serves as a solid foundation for several future improvements:
+\begin{enumerate}
+    \item \textbf{End-to-End Encrypted Group Sharing:} Implementing a key-exchange protocol (such as Diffie-Hellman) to allow users to share encrypted files with others without sharing their master password.
+    \item \textbf{Mobile Application:} Developing a native mobile client (using React Native) to provide secure access to the private cloud on the go.
+    \item \textbf{Blockchain Integration:} Using a decentralized storage layer (like IPFS) in combination with the encryption logic for even greater data resilience.
+    \item \textbf{Automated Backups:} Implementing a feature to automatically backup the encrypted blobs and SQLite database to a secondary local or remote storage location.
+\end{enumerate}
+
+\section{Conclusion}
+In conclusion, the Secure Private Cloud Storage System demonstrates that it is possible to build a convenient, cloud-like experience without compromising data sovereignty or privacy. For a student of Cloud Technology and Information Systems, this project provides a comprehensive understanding of the intersection between infrastructure, application development, and cybersecurity. As data privacy becomes an increasingly critical issue in the global digital landscape, systems like this will become essential benchmarks for secure information management.

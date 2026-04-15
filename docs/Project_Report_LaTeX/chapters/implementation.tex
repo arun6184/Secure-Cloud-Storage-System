@@ -1,0 +1,84 @@
+\chapter{Implementation}
+
+\section{Development Environment Setup}
+The implementation phase began with setting up a robust development environment. The frontend was initialized using the Create React App boilerplate to handle the build configuration and modern JavaScript features. The backend was manually structured as a Node.js project.
+
+\subsection{Tech Stack Versioning}
+\begin{itemize}
+    \item \textbf{Node.js:} v18.16.0 (LTS) - providing the asynchronous runtime.
+    \item \textbf{npm:} v9.5.1 - managing package dependencies.
+    \item \textbf{React:} v17.0.2 - front-end library used for component-based UI.
+    \item \textbf{Express:} v4.18.2 - minimalistic web framework for Node.js.
+    \item \textbf{SQLite3:} v5.1.6 - lightweight database for metadata storage.
+\end{itemize}
+
+\section{Backend Implementation}
+The backend serves as a secure API gateway. It is implemented using Express.js with a modular structure.
+
+\subsection{Server Entry Point (index.js)}
+The server handles JSON body parsing and enables Cross-Origin Resource Sharing (CORS) to allow the React frontend to communicate with the local API.
+\begin{lstlisting}[language=JavaScript, caption=Express Server Configuration]
+const express = require('express');
+const cors = require('cors');
+const path = require('path');
+const app = express();
+
+app.use(cors());
+app.use(express.json({ limit: '50mb' }));
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+
+// Routes
+const fileRoutes = require('./routes/files');
+app.use('/api/files', fileRoutes);
+
+app.listen(5000, () => {
+  console.log('Private Cloud Server running on port 5000');
+});
+\end{lstlisting}
+
+\section{Database Connectivity}
+SQLite was chosen for its "zero-configuration" nature, which is ideal for a self-hosted "Private Cloud" system. The database is initialized automatically if it doesn't exist, and the schema is defined using simple SQL commands.
+
+\section{Frontend Implementation}
+The frontend is built using ReactJS, following a modular component architecture. The state management is handled using React's internal hooks (\texttt{useState}, \texttt{useEffect}), keeping the application lightweight.
+
+\subsection{Component Structure}
+\begin{itemize}
+    \item \textbf{Dashboard Component:} The main view displaying the list of files and the upload interface.
+    \item \textbf{Auth Component:} Handles user identity and password-based key decryption.
+    \item \textbf{Crypto API:} A dedicated utility module that encapsulates the hybrid-crypto-js logic.
+\end{itemize}
+
+\section{Cryptographic Integration}
+The heart of the implementation is the \texttt{Crypto.js} utility. It bridges the gap between raw file data and secure encrypted blobs.
+
+\subsection{Encryption Workflow Implementation}
+The encryption process converts a file into a Data URL (Base64) to ensure compatibility with JSON-based API requests. This Data URL is then passed through the RSA/AES hybrid encryption layer.
+
+\begin{lstlisting}[language=JavaScript, caption=Hybrid Encryption Snippet]
+import { Crypt, RSA } from 'hybrid-crypto-js';
+
+const crypt = new Crypt();
+const rsa = new RSA();
+
+export const encryptFile = async (data, publicKey) => {
+    // RSA handles the random AES key generation internally
+    const encrypted = crypt.encrypt(publicKey, data);
+    return encrypted; // Returns a JSON containing ciphertext and wrapped key
+};
+\end{lstlisting}
+
+\section{Key Challenges and Solutions}
+Several challenges were encountered during the implementation phase:
+
+\subsection{Memory Constraints with Large Files}
+\textbf{Challenge:} Processing large files (over 20MB) by converting them to Data URLs caused the browser tab to crash due to memory overhead.
+\textbf{Solution:} Implemented a chunk-based processing model and increased the Express JSON body limit to 50MB for the prototype. For larger files, the system was optimized by using file streams where possible.
+
+\subsection{Database Pathing}
+\textbf{Challenge:} Ensuring the database file persisted correctly across restarts in a containerized or local environment.
+\textbf{Solution:} Used absolute paths using \texttt{path.join(__dirname)} to ensure the database file stayed within the project root regardless of how the script was invoked.
+
+\subsection{Cross-Browser Compatibility}
+\textbf{Challenge:} `hybrid-crypto-js` relies on specific cryptographic behaviors that varied slightly between Chrome and Firefox.
+\textbf{Solution:} Normalization of the public key format (PEM vs DER) before storage and retrieval ensured consistent behavior across all modern browsers.

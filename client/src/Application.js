@@ -5,7 +5,7 @@ import Dash from "./views/Dash";
 import Login from "./views/Login";
 import "./App.css";
 
-function App() {
+function App({ setUser }) {
   const user = useContext(UserContext);
   return (
     <div className="vh">
@@ -13,7 +13,9 @@ function App() {
         {user ? (
           <Route path="/" exact component={Dash} />
         ) : (
-          <Route path="/" exact component={Login} />
+          <Route path="/" exact>
+            <Login setUser={setUser} />
+          </Route>
         )}
       </Router>
     </div>

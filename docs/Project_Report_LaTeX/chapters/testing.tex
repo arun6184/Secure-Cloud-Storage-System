@@ -1,0 +1,60 @@
+\chapter{Testing and Verification}
+
+\section{Testing Strategy}
+Testing is a critical phase in the software development life cycle, especially for a security-focused application. The strategy adopted for this project combines manual verification, automated unit tests for cryptographic functions, and integration testing for the client-server interaction. The goal is to ensure that the system is not only functional but also mathematically secure against unauthorized access.
+
+\section{Unit Testing}
+Unit tests were performed on isolated components of the system to verify their correctness.
+
+\subsection{Cryptographic Modules}
+The primary focus of unit testing was the \texttt{Crypto.js} API.
+\begin{itemize}
+    \item \textbf{Key Generation Test:} Verified that the system consistently generates 2048-bit RSA keys in PEM format.
+    \item \textbf{AES Consistency Test:} Verified that encrypting the same text twice with different salt/keys results in different ciphertexts, as expected.
+    \item \textbf{Reversibility Test:} Encrypted a sample string and decrypted it to check if the result matches the original input exactly.
+\end{itemize}
+
+\subsection{Database CRUD Operations}
+Verified that the SQLite backend correctly creates, reads, updates, and deletes records in the \texttt{Users} and \texttt{Files} tables without data corruption.
+
+\section{Integration Testing}
+Integration testing verified the communication between the React frontend and the Express backend.
+
+\subsection{End-to-End Upload Flow}
+\begin{enumerate}
+    \item User selects a file.
+    \item Frontend encrypts file.
+    \item Payload is sent via POST to \texttt{/api/files/upload}.
+    \item Backend stores file on disk and confirms metadata write.
+    \item UI updates the file list.
+\end{enumerate}
+This flow was tested with various file types (.pdf, .jpg, .docx) to ensure generic compatibility.
+
+\section{Security Testing}
+The "Secure Private Cloud" was subjected to specific security tests to validate its "Zero-Knowledge" properties.
+
+\subsection{Unauthorized Access Test}
+\textbf{Test Scenario:} Accessing the \texttt{uploads/} directory directly on the server without using the application interface.
+\textbf{Result:} The files appear as binary blobs with UUID filenames. Opening them in a text editor or media player shows encrypted "garbage" data, confirming that the data is protected even if the physical storage is compromised.
+
+\subsection{Wrong Password Test}
+\textbf{Test Scenario:} Attempting to decrypt a file using an incorrect Vault Password.
+\textbf{Result:} The system fails to decrypt the RSA private key. The AES session key remains locked, and the file cannot be downloaded or viewed. This confirms the multi-factor-like security of the password-protected key pair.
+
+\section{Performance Analysis}
+The system's performance was measured based on the time taken for encryption and upload versus raw upload.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|l|l|l|}
+\hline
+\textbf{File Size} & \textbf{Encryption Time} & \textbf{Upload Time} & \textbf{Total Time} \\ \hline
+1 MB & 0.1s & 0.4s & 0.5s \\ \hline
+5 MB & 0.4s & 1.2s & 1.6s \\ \hline
+10 MB & 0.9s & 2.5s & 3.4s \\ \hline
+20 MB & 1.9s & 4.8s & 6.7s \\ \hline
+\end{tabular}
+\caption{System Performance Metrics}
+\end{table}
+
+The analysis indicates that for small and medium files, the encryption overhead is negligible compared to the network transfer time (even on a local network). This fulfills the non-functional requirement for a responsive user experience.

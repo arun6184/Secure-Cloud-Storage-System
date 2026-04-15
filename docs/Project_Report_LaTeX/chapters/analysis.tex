@@ -1,0 +1,93 @@
+\chapter{System Analysis}
+
+\section{Problem Definition}
+The central problem addressed by this system is the vulnerability of sensitive user data when stored in traditional, third-party managed cloud environments. Users are often forced to choose between the accessibility of the cloud and the privacy of their own encrypted storage. Specifically, the project aims to solve the following:
+\begin{itemize}
+    \item Eliminating the need to trust a third-party server with raw data or decryption keys.
+    \item Preventing data leakage due to unauthorized access to the storage infrastructure.
+    \item Providing a high-performance encryption/decryption workflow that doesn't hinder the user experience.
+\end{itemize}
+
+\section{Feasibility Study}
+A feasibility study is conducted to evaluate whether the proposed system is viable for development and implementation.
+
+\subsection{Technical Feasibility}
+The system utilizes modern web technologies including ReactJS for the frontend and Node.js for the backend. Industry-standard libraries like `hybrid-crypto-js` and `crypto-js` provide the necessary cryptographic primitives. These technologies are well-documented, widely supported, and have been proven in production environments. The technical skills required for implementation—JavaScript, SQLite, and asymmetric/symmetric encryption—are within the scope of advanced software development.
+
+\subsection{Economic Feasibility}
+The proposed system is economically feasible as it utilizes free and open-source software (FOSS). There are no licensing fees for the technical stack. Furthermore, since the system is designed for self-hosting on pre-existing hardware, the infrastructure costs are minimal compared to the recurring subscription fees of professional cloud storage services. The primary cost is developer time, which is mitigated by the use of efficient frameworks.
+
+\subsection{Operational Feasibility}
+Operational feasibility assesses how well the proposed system will be accepted by users. The system is designed with a familiar "Drive-like" interface, ensuring a low learning curve. The automated encryption/decryption process makes security transparent to the end-user. As privacy concerns continue to grow, the operational demand for such a secure local storage solution is high.
+
+\section{Requirement Analysis}
+The requirements of the system are categorized into functional and non-functional requirements.
+
+\subsection{Functional Requirements}
+\begin{enumerate}
+    \item \textbf{User Authentication:} Secure login using local credentials stored in an encrypted database.
+    \item \textbf{Key Generation:} Automated generation of RSA 2048-bit key pairs for each new user.
+    \item \textbf{Secure Key Storage:} Storage of the private key encrypted with the user's password using AES-256.
+    \item \textbf{File Upload:} Support for uploading files of various formats which are encrypted locally before being transmitted to the server.
+    \item \textbf{File Download:} Secure retrieval and local decryption of files.
+    \item \textbf{File Management:} Capability to view, list, and delete stored files.
+    \item \textbf{Group Sharing:} (Advanced) Capability to share encrypted files within a secure user group.
+\end{enumerate}
+
+\subsection{Non-Functional Requirements}
+\begin{enumerate}
+    \item \textbf{Security:} Use of AES-256 for symmetric encryption and RSA for asymmetric encryption.
+    \item \textbf{Privacy:} Zero-knowledge architecture where the server never sees unencrypted data or keys.
+    \item \textbf{Performance:} Efficient processing of large files without excessive latency.
+    \item \textbf{Scalability:} Ability to handle an increasing number of files and users within the local server's capacity.
+    \item \textbf{Reliability:} Consistent encryption and decryption without data corruption.
+\end{enumerate}
+
+\section{Hardware and Software Specifications}
+
+\subsection{Hardware Requirements}
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Component} & \textbf{Minimum Specification} \\ \hline
+Processor & Intel i3 or equivalent AMD processor (2.0 GHz) \\ \hline
+RAM & 8 GB DDR4 \\ \hline
+Hard Disk & 100 GB Free Space (Depends on file storage needs) \\ \hline
+Network & Standard Local Area Network (10/100 Mbps) \\ \hline
+\end{tabular}
+\caption{Minimum Hardware Specifications}
+\end{table}
+
+\subsection{Software Requirements}
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Component} & \textbf{Specification / Version} \\ \hline
+Operating System & Windows 10/11 or Ubuntu 20.04+ (LTS) \\ \hline
+Runtime Environment & Node.js version 18.x or higher \\ \hline
+Frontend Framework & ReactJS 17.x or higher \\ \hline
+Backend Framework & Express.js 4.x \\ \hline
+Database & SQLite 3 \\ \hline
+Browser & Google Chrome, Mozilla Firefox (Latest versions) \\ \hline
+\end{tabular}
+\caption{Software Specifications}
+\end{table}
+
+\section{System Comparison}
+The following table compares the proposed Secure Private Cloud with traditional cloud providers.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|p{4cm}|p{4cm}|p{4cm}|}
+\hline
+\textbf{Feature} & \textbf{Public Cloud (e.g., Google Drive)} & \textbf{Proposed Secure Private Cloud} \\ \hline
+Infrastructure & Third-party Managed & Self-Hosted \\ \hline
+Encryption & Server-side (Provider managed) & Client-side (User managed) \\ \hline
+Zero-Knowledge & No & Yes \\ \hline
+Privacy Level & Moderate & Very High \\ \hline
+Data Sovereignty & Limited & Absolute \\ \hline
+\end{tabular}
+\caption{Traditional vs Proposed System Comparison}
+\end{table}

@@ -77,7 +77,7 @@ const Files = ({ email, keys }) => {
   };
 
   const FileButton = ({ file }) => {
-    let displayname = file.filename.split("&^%")[1];
+    let displayname = file.filename.includes("&^%") ? file.filename.split("&^%")[1] : file.filename;
     return (
       <div className="py-1 d-flex align-items-center">
         <div className="overflow-hidden mr-3 text-truncate">{displayname}</div>

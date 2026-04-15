@@ -1,0 +1,66 @@
+\chapter{Literature Survey}
+
+\section{Overview of Cloud Computing}
+Cloud computing is a model for enabling ubiquitous, convenient, on-demand network access to a shared pool of configurable computing resources (e.g., networks, servers, storage, applications, and services) that can be rapidly provisioned and released with minimal management effort or service provider interaction. This cloud model is composed of five essential characteristics, three service models, and four deployment models.
+
+The five essential characteristics—on-demand self-service, broad network access, resource pooling, rapid elasticity, and measured service—provide the foundation for the efficiency of the modern digital economy. However, as organizations transition to Infrastructure as a Service (IaaS), Platform as a Service (PaaS), and Software as a Service (SaaS), the perimeter of security shifts from the physical firewall of a data center to the logical access controls of the cloud environment.
+
+\section{Security Challenges in Cloud Storage}
+The primary concern in cloud storage is the loss of physical control over data. This leads to several technical and legal challenges:
+\begin{itemize}
+    \item \textbf{Data Confidentiality:} Ensuring that unauthorized individuals or the service provider itself cannot read the data.
+    \item \textbf{Data Integrity:} Protecting data from unauthorized modification or deletion during storage or transit.
+    \item \textbf{Data Availability:} Ensuring that the data is accessible whenever the authorized user needs it, despite network outages or provider failures.
+    \item \textbf{Multi-tenancy Risks:} In a shared infrastructure, vulnerabilities in the hypervisor or neighboring virtual machines can lead to cross-tenant data leakage.
+\end{itemize}
+
+\section{Cryptography Fundamentals}
+Cryptography is the practice and study of techniques for secure communication in the presence of third parties. It provides the mathematical foundation for achieving confidentiality, integrity, and authentication.
+
+\subsection{Symmetric Key Cryptography}
+In symmetric-key cryptography, a single secret key is used for both encryption and decryption. The primary advantage is computational efficiency, making it suitable for encrypting large volumes of data. However, the secure distribution of the secret key is a significant challenge. Common algorithms include AES and DES.
+
+\subsection{Asymmetric Key Cryptography}
+Asymmetric or public-key cryptography uses a pair of related keys: a public key for encryption and a private key for decryption. While it solves the key distribution problem, it is computationally expensive and slow for large data sets. RSA and Elliptic Curve Cryptography (ECC) are widely used examples.
+
+\section{Advanced Encryption Standard (AES)}
+The Advanced Encryption Standard (AES) is a symmetric block cipher chosen by the U.S. government to protect classified information. AES is implemented in software and hardware throughout the world to encrypt sensitive data. It has three key lengths: 128, 192, and 256 bits.
+
+The AES process involves several rounds of transformation:
+\begin{enumerate}
+    \item \textbf{SubBytes:} A non-linear substitution step where each byte is replaced with another according to a lookup table.
+    \item \textbf{ShiftRows:} A transposition step where the last three rows of the state are shifted cyclically a certain number of steps.
+    \item \textbf{MixColumns:} A mixing operation which operates on the columns of the state, combining the four bytes in each column.
+    \item \textbf{AddRoundKey:} Each byte of the state is combined with a block of the round key using bitwise XOR.
+\end{enumerate}
+
+AES-256 is considered computationally secure against all known classic attacks and is currently resistant even in the post-quantum era for reasonable security margins.
+
+\section{RSA Algorithm}
+The RSA algorithm is the most widely used asymmetric encryption system. Its security relies on the practical difficulty of factoring the product of two large prime numbers, the "factoring problem."
+
+A simplified overview of the RSA key generation process:
+\begin{itemize}
+    \item Choose two large prime numbers $p$ and $q$.
+    \item Compute $n = n \times q$, where $n$ is the modulus for both the public and private keys.
+    \item Compute the totient $\phi(n) = (p-1)(q-1)$.
+    \item Choose an integer $e$ such that $1 < e < \phi(n)$ and $e$ is coprime to $\phi(n)$. $e$ is the public key exponent.
+    \item Determine $d$ as $d \equiv e^{-1} \pmod{\phi(n)}$. $d$ is the private key exponent.
+\end{itemize}
+
+Encryption of message $M$ is $C = M^e \pmod{n}$, and decryption is $M = C^d \pmod{n}$.
+
+\section{Hybrid Cryptography}
+Hybrid cryptography is an approach that combines the speed of symmetric encryption with the security of asymmetric key distribution.
+In a hybrid system:
+\begin{enumerate}
+    \item A random session key (symmetric) is generated for each encryption task.
+    \item The data is encrypted using the session key (AES).
+    \item The session key itself is encrypted using the recipient's public key (RSA).
+    \item Both the encrypted data and the encrypted session key are sent to the recipient.
+    \item The recipient uses their private key to decrypt the session key, then uses the session key to decrypt the data.
+\end{enumerate}
+This project utilizes this hybrid model to ensure both high performance and robust security.
+
+\section{Existing Secure Storage Solutions}
+Commercially available solutions like Dropbox and Google Drive provide server-side encryption but retain control over the keys. Specialized services like Signal and ProtonDrive offer end-to-end encryption but are hosted on external infrastructures. The proposed system aims to fill the gap by providing a self-hostable, local-first secure storage solution that integrates these cryptographic principles into a private cloud environment.

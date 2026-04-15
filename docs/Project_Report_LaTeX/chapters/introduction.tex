@@ -1,0 +1,50 @@
+\chapter{Introduction}
+
+\section{Background}
+The rapid proliferation of digital data in the 21st century has fundamentally transformed how individuals and organizations store and share information. The shift from localized storage solutions to cloud computing has been driven by the need for ubiquitous access, scalability, and cost-efficiency. However, this transition has introduced significant security challenges. In a cloud environment, data is stored on remote servers managed by third-party providers, which raises concerns regarding data confidentiality, integrity, and availability.
+
+Cloud storage services, while providing immense convenience, often act as "black boxes" where the end-user has little to no control over the physical security of the storage infrastructure or the software layers protecting the data. Traditional cloud storage models often rely on server-side encryption, where the provider manages the encryption keys. This creates a single point of failure and a high degree of trust in the provider. If the provider's infrastructure is compromised, or if a malicious insider gains access to the keys, the user's data is exposed.
+
+\section{Motivation}
+The motivation behind this project stems from the increasing frequency of high-profile data breaches and the growing awareness of digital privacy rights. As more sensitive information—ranging from personal identification documents to corporate intellectual property—moves to the cloud, the "one-size-fits-all" security approach of mainstream cloud providers is no longer sufficient.
+
+Furthermore, the concept of a "Private Cloud" or "Self-Hosted Cloud" has gained traction among privacy-conscious users and organizations that require strict data sovereignty. There is a clear need for a system that combines the convenience of cloud-like access with the security of on-premise control and end-to-end encryption. The ability to encrypt data locally before it ever leaves the user's device ensures that even if the storage medium is compromised, the data remains unintelligible to unauthorized parties.
+
+\section{Problem Statement}
+Current commercial cloud storage solutions suffer from several critical vulnerabilities:
+\begin{enumerate}
+    \item \textbf{Third-Party Trust:} Users must trust providers to secure their data and manage keys responsibly.
+    \item \textbf{Data Privacy Concerns:} Server-side encryption allows providers to potentially access user data for metadata analysis or in response to government requests.
+    \item \textbf{Key Management Risks:} Losing control over encryption keys or having them stored in a centralized location increases the risk of mass data exposure.
+    \item \textbf{Lack of Data Sovereignty:} Users often have no control over where their data is physically located or which jurisdictions' laws apply to it.
+\end{enumerate}
+
+Developing a system that provides robust client-side encryption, local storage capabilities, and a simplified user interface is essential to address these issues.
+
+\section{Objectives}
+The primary objective of this project is to design and implement a Secure Private Cloud Storage System that provides a high level of security and user control. The specific objectives are:
+\begin{enumerate}
+    \item To implement a robust encryption mechanism using a hybrid approach of symmetric (AES) and asymmetric (RSA) cryptography.
+    \item To design a self-hosted backend that allows for local storage of encrypted files, ensuring data sovereignty.
+    \item To develop a user-friendly frontend interface using ReactJS that facilitates seamless file upload, management, and download.
+    \item To ensure that all encryption and decryption processes occur strictly on the client side, maintaining a "Zero-Knowledge" architecture.
+    \item To provide a secure key management system where private keys are protected by user-defined passwords and never stored in plain text.
+\end{enumerate}
+
+\section{Scope of the Project}
+The scope of this project includes the development of a full-stack web application. The frontend will be built using ReactJS, focusing on a responsive and secure user interface. The backend will be a Node.js environment utilizing Express.js for API routing and SQLite for metadata management.
+
+The cryptographic scope involves the use of industry-standard libraries like `hybrid-crypto-js` and `crypto-js`. The system will support various file types with a size limit suitable for a local-first application (e.g., up to 100MB per file). The project will also include a detailed analysis of the hybrid encryption process and its performance implications.
+
+The system is intended for use by individuals or small teams who require a secure, private, and self-hosted alternative to traditional cloud storage services.
+
+\section{Organization of the Report}
+The remainder of this report is organized as follows:
+\begin{itemize}
+    \item \textbf{Chapter 2: Literature Survey} provides a comprehensive review of existing cloud storage technologies, encryption standards, and the state of the art in secure data management.
+    \item \textbf{Chapter 3: System Analysis} discusses the requirements, feasibility, and technical specifications of the proposed system.
+    \item \textbf{Chapter 4: System Design} details the architecture, database design, and cryptographic workflows.
+    \item \textbf{Chapter 5: Implementation} describes the development process, including backend API design and frontend security integration.
+    \item \textbf{Chapter 6: Testing and Verification} presents the testing strategies and results to validate the system's security and functionality.
+    \item \textbf{Chapter 7: Conclusion and Future Scope} summarizes the project's achievements and outlines potential areas for future improvement.
+\end{itemize}
